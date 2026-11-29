@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Comunes del módulo Mis mascotas -->
+    <string name="mascotas_cd_volver">Volver</string>
+    <string name="mascotas_cd_foto">Fotografía de la mascota</string>
+
+    <!-- Pantalla 1: Listado -->
+    <string name="mascotas_titulo_lista">Mis Mascotas</string>
+    <string name="mascotas_boton_registrar">Registrar mascota</string>
+    <string name="mascotas_vacio_titulo">Aún no tienes mascotas registradas</string>
+    <string name="mascotas_vacio_detalle">Registra a tu primera mascota para tener su información a mano.</string>
+
+    <!-- Pantalla 3: Perfil -->
+    <string name="perfil_titulo">Perfil de mascota</string>
+    <string name="perfil_label_especie">Especie</string>
+    <string name="perfil_label_raza">Raza</string>
+    <string name="perfil_label_descripcion">Descripción</string>
+    <string name="perfil_boton_editar">Editar mascota</string>
+
+    <!-- Pantallas 2 y 4: Formulario (registro y edición comparten layout) -->
+    <string name="form_titulo_registro">Registrar mascota</string>
+    <string name="form_titulo_edicion">Editar mascota</string>
+    <string name="form_hint_nombre">Nombre *</string>
+    <string name="form_hint_especie">Especie *</string>
+    <string name="form_hint_raza">Raza</string>
+    <string name="form_hint_descripcion">Descripción</string>
+    <string name="form_foto_agregar">Toca para agregar una fotografía</string>
+    <string name="form_boton_guardar">Guardar</string>
+</resources>
