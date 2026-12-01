@@ -28,6 +28,18 @@
             android:name=".presentacion.MapaActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".presentacion.MisMascotasActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".presentacion.PerfilMascotaActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".presentacion.FormularioMascotaActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>

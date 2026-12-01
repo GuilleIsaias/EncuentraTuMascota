@@ -3,6 +3,7 @@
     <!-- Comunes del módulo Mis mascotas -->
     <string name="mascotas_cd_volver">Volver</string>
     <string name="mascotas_cd_foto">Fotografía de la mascota</string>
+    <string name="mascotas_sin_dato">Sin información</string>
 
     <!-- Pantalla 1: Listado -->
     <string name="mascotas_titulo_lista">Mis Mascotas</string>
@@ -26,4 +27,7 @@
     <string name="form_hint_descripcion">Descripción</string>
     <string name="form_foto_agregar">Toca para agregar una fotografía</string>
     <string name="form_boton_guardar">Guardar</string>
+    <string name="form_error_obligatorio">Este campo es obligatorio</string>
+    <string name="form_foto_pendiente">La fotografía se podrá agregar más adelante</string>
+    <string name="form_guardada">Mascota guardada</string>
 </resources>

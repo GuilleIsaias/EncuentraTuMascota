@@ -8,6 +8,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.android.material.card.MaterialCardView
 import com.example.encuentratumascota.presentacion.MapaActivity
+import com.example.encuentratumascota.presentacion.MisMascotasActivity
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -21,6 +22,9 @@ class MainActivity : AppCompatActivity() {
         }
         findViewById<MaterialCardView>(R.id.cardMapa).setOnClickListener {
             startActivity(Intent(this, MapaActivity::class.java))
+        }
+        findViewById<MaterialCardView>(R.id.cardMisMascotas).setOnClickListener {
+            startActivity(Intent(this, MisMascotasActivity::class.java))
         }
     }
 }
