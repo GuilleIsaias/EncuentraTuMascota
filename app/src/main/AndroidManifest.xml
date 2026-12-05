@@ -6,6 +6,7 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <application
+        android:name=".database.DatosPruebaApp"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -24,6 +25,9 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".presentacion.UsuarioActivity"
+            android:exported="false" />
         <activity
             android:name=".presentacion.MapaActivity"
             android:exported="false" />

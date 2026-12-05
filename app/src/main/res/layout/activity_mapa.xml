@@ -6,9 +6,10 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#4B9378"
+    android:fitsSystemWindows="true"
     tools:context=".presentacion.MapaActivity">
 
-    <!-- ENCABEZADO VERDE -->
+    <!-- ENCABEZADO VERDE CON MÁS ESPACIO VERTICAL -->
     <LinearLayout
         android:id="@+id/headerLayout"
         android:layout_width="0dp"
@@ -16,54 +17,46 @@
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingHorizontal="16dp"
-        android:paddingTop="24dp"
-        android:paddingBottom="20dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="28dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageButton
             android:id="@+id/btnVolver"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:layout_marginEnd="8dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="10dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Volver"
-            android:src="@android:drawable/ic_menu_revert"
+            android:padding="6dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_arrow_back"
             app:tint="#FFFFFF" />
 
-        <LinearLayout
+        <TextView
+            android:id="@+id/tvNombreUsuario"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:orientation="vertical">
-
-            <TextView
-                android:id="@+id/tvSubtituloSaludo"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Mapa comunitario"
-                android:textColor="#E0F2EB"
-                android:textSize="15sp" />
-
-            <TextView
-                android:id="@+id/tvNombreUsuario"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="¡Hola!"
-                android:textColor="#FFFFFF"
-                android:textSize="26sp"
-                android:textStyle="bold"
-                tools:text="¡Hola, Juan!" />
-        </LinearLayout>
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="Mapa Comunitario"
+            android:textColor="#FFFFFF"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            tools:text="Mapa Comunitario" />
 
         <ImageButton
             android:id="@+id/btnNotificaciones"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:layout_marginEnd="8dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Notificaciones"
+            android:padding="8dp"
+            android:scaleType="fitCenter"
             android:src="@android:drawable/ic_popup_reminder"
             app:tint="#FFFFFF" />
 
@@ -89,13 +82,15 @@
         </com.google.android.material.card.MaterialCardView>
     </LinearLayout>
 
-    <!-- CUERPO REDONDEADO CON EL MAPA OSMDROID -->
+    <!-- CUERPO REDONDEADO CON LA CARTA DEL MAPA MÁS COMPACTA -->
     <FrameLayout
         android:id="@+id/contenedorMapa"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:background="@drawable/bg_body_rounded"
-        android:padding="14dp"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="22dp"
+        android:paddingBottom="24dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
