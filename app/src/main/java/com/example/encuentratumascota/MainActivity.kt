@@ -9,6 +9,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import com.example.encuentratumascota.negocio.UsuarioNegocio
+import com.example.encuentratumascota.presentacion.ListaExtraviadosActivity
 import com.example.encuentratumascota.presentacion.MapaActivity
 import com.example.encuentratumascota.presentacion.MisMascotasActivity
 import com.example.encuentratumascota.presentacion.ReporteExtravioActivity
@@ -43,6 +44,9 @@ class MainActivity : AppCompatActivity() {
         }
         findViewById<MaterialCardView>(R.id.cardReporteExtravio).setOnClickListener {
             startActivity(Intent(this, ReporteExtravioActivity::class.java))
+        }
+        findViewById<MaterialCardView>(R.id.cardAvistamiento).setOnClickListener {
+            startActivity(Intent(this, ListaExtraviadosActivity::class.java))
         }
         findViewById<MaterialCardView>(R.id.btnPerfil).setOnClickListener {
             startActivity(Intent(this, UsuarioActivity::class.java))

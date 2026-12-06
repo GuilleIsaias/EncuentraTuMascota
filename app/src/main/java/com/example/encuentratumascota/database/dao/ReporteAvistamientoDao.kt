@@ -20,4 +20,7 @@ interface ReporteAvistamientoDao {
 
     @Query("SELECT * FROM reporte_avistamiento WHERE id_usuario = :idUsuario ORDER BY fecha_hora DESC")
     fun obtenerPorUsuario(idUsuario: String): Flow<List<ReporteAvistamiento>>
+
+    @Query("SELECT * FROM reporte_avistamiento ORDER BY fecha_hora DESC")
+    fun obtenerTodos(): Flow<List<ReporteAvistamiento>>
 }

@@ -1,0 +1,60 @@
+PLAN DE DESARROLLO - MÓDULO REPORTE DE AVISTAMIENTO
+
+A continuación se detalla la estructura, los estilos y la lógica para el módulo "Reporte de Avistamiento", cumpliendo con la arquitectura de 3 capas y las reglas definidas en `spec_avistamiento.txt`.
+
+=========================================
+1. ESTRUCTURA DEL MÓDULO (3 CAPAS)
+=========================================
+- CAPA DE BASE DE DATOS (Existente):
+  Se emplearán las entidades `ReporteAvistamiento` (y su respectivo `ReporteAvistamientoDao`) para guardar los registros y `ReporteExtravio` (junto a `ReporteExtravioDao` y `MascotaDao` mediante query con INNER JOIN) para listar las mascotas perdidas.
+
+- CAPA DE NEGOCIO:
+  * Archivo propuesto: `negocio/ReporteAvistamientoRepositorio.kt`
+  * Responsabilidad:
+    1. Consultar todos los reportes de extravío activos (Mascotas perdidas) con su información para listarlas.
+    2. Guardar el nuevo reporte de avistamiento enlazado a un reporte de extravío.
+
+- CAPA DE PRESENTACIÓN:
+  Según el requerimiento, la experiencia se dividirá en dos pantallas (o una pantalla con 2 fragmentos, pero usaremos Activities para mantener el patrón).
+  * Pantalla 1: `ListaExtraviadosActivity.kt` y `activity_lista_extraviados.xml` (con un `RecyclerView` y un `Adapter` de tarjetas).
+  * Pantalla 2: `FormularioAvistamientoActivity.kt` y `activity_formulario_avistamiento.xml` (formulario con mapa, comentario y foto).
+
+=========================================
+2. DISEÑO Y ESTILOS DE LA INTERFAZ (UI)
+=========================================
+Seguiremos el Material Design 3 con los tonos del proyecto (Fondo principal y botones verdes `#4B9378`, tarjetas blancas, textos oscuros).
+
+A. Pantalla 1 (Listado de Extraviados):
+- `RecyclerView` vertical.
+- Diseño del ítem (`item_mascota_extraviada.xml`): Una tarjeta horizontal.
+  - Izquierda: Imagen de la mascota (placeholder o foto real).
+  - Derecha: Nombre de la mascota destacado, y un texto gris y pequeño que dirá, por ejemplo, "Hace 3 días", calculado a partir de la fecha del extravío.
+
+B. Pantalla 2 (Formulario de Avistamiento):
+- Raíz: `ScrollView` con fondo redondeado `@drawable/bg_body_rounded`.
+- Botón/Tarjeta de Fotografía: Un `MaterialCardView` cliqueable para "Agregar Fotografía del Avistamiento" (según la regla, se puede agregar foto).
+- Comentario: `TextInputLayout` (multilínea) para añadir detalles.
+- Mapa (osmdroid): Reutilizando la lógica de `MapaActivity`, pero se programará para auto-centrarse en la ubicación del usuario con Zoom=15 y un marcador predeterminado allí.
+- Botón final: Un `MaterialButton` grande y verde "Reportar Avistamiento".
+
+=========================================
+3. LÓGICA DE VALIDACIÓN Y COMPORTAMIENTO
+=========================================
+Lógica de Mapa y Geolocalización:
+- Al abrir el Formulario, se solicitarán permisos de Ubicación (`ACCESS_FINE_LOCATION`).
+- Usando `FusedLocationProviderClient`, se obtendrá la latitud y longitud actual. El mapa se centrará en esa coordenada (Zoom 15) y se creará el marcador inicial.
+- Evento de Mapa: Se permitirá cambiar el marcador de lugar haciendo *tap* en otro punto del mapa.
+
+Cálculo de Días Extraviado:
+- En el adaptador de la lista, se restará el tiempo actual menos la `fecha_hora` del reporte de extravío (guardado en milisegundos) y se formateará a "Hace X días" o "Hoy".
+
+Validaciones al Enviar:
+- Comentario y Foto: Son opcionales. Pueden ir vacíos/nulos hacia la BD.
+- Ubicación: Obligatoria (el marcador siempre existirá porque se genera auto. o manual).
+- Confirmación: Se desplegará un `AlertDialog` antes de registrar ("¿Los datos ingresados son correctos?").
+- Acción Post-Confirmación: Si el usuario confirma, se invoca al repositorio, se guarda el `ReporteAvistamiento` en Room y la app regresa a la pantalla principal con un Toast de éxito.
+
+=========================================
+4. INTEGRACIÓN FINAL
+=========================================
+Enlazar el `MaterialCardView` de "Avistamiento" en `MainActivity.kt` para que inicie `ListaExtraviadosActivity::class.java` mediante un Intent.
