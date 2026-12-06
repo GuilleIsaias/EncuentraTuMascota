@@ -1,0 +1,69 @@
+PLAN DE DESARROLLO - MÓDULO REPORTE DE EXTRAVÍO
+
+A continuación, se detalla paso a paso la estructura, los estilos y la lógica de validación para el módulo "Reporte de Extravío", respetando la arquitectura de 3 capas y las especificaciones técnicas del archivo `spec_extravio.txt`.
+
+=========================================
+1. ESTRUCTURA DEL MÓDULO (3 CAPAS)
+=========================================
+Dado que la regla principal es respetar la arquitectura "Base de Datos -> Negocio -> Presentación" sin modificar las entidades existentes, se organizarán los archivos de la siguiente manera:
+
+- CAPA DE BASE DE DATOS (Existente):
+  Se utilizarán `ReporteExtravio` (Entity) y `ReporteExtravioDao` (DAO) que ya están en la base de datos, al igual que `MascotaDao` para consultar las mascotas registradas.
+
+- CAPA DE NEGOCIO:
+  * Archivo propuesto: `negocio/ReporteExtravioRepositorio.kt`
+  * Responsabilidad: Será el intermediario entre la Vista y los DAOs.
+  * Funciones:
+    1. Obtener la lista de mascotas del usuario (consumiendo `MascotaDao`).
+    2. Guardar el nuevo reporte de extravío (consumiendo `ReporteExtravioDao`), recibiendo los datos ya validados desde la presentación (Mascota seleccionada, Comentario opcional, Latitud y Longitud del mapa).
+
+- CAPA DE PRESENTACIÓN:
+  * Archivos propuestos: `presentacion/ReporteExtravioActivity.kt` y `res/layout/activity_reporte_extravio.xml`.
+  * Responsabilidad: Interfaz de usuario nativa en XML, despliegue del mapa, y recolección de los datos ingresados por el usuario.
+
+=========================================
+2. DISEÑO Y ESTILOS DE LA INTERFAZ (UI)
+=========================================
+Para seguir el patrón visual del proyecto (como en `FormularioMascotaActivity` o `PerfilMascotaActivity`), se aplicará Material Design 3 con la siguiente paleta:
+- Encabezados y botones principales: Color Verde `#4B9378`.
+- Textos oscuros: `#1A1A1A`.
+- Tarjetas (Cards): Blancas con bordes redondeados y sombra.
+
+Estructura del XML (`activity_reporte_extravio.xml`):
+1. Raíz: `ConstraintLayout` con fondo verde.
+2. Contenedor desplazable: Se utilizará un `ScrollView` o `NestedScrollView` con `clipToPadding="false"` y un fondo redondeado (`@drawable/bg_body_rounded`) para permitir el scroll en pantallas pequeñas.
+3. Componentes internos (dentro de un LinearLayout o ConstraintLayout vertical):
+   - Selector de Mascota: Un `TextInputLayout` con un `AutoCompleteTextView` interno (estilo "Exposed Dropdown Menu" de Material Design) para listar las mascotas.
+   - Mapa de ubicación: Un `MaterialCardView` que contenga el mapa reutilizando la lógica implementada en `MapaActivity.kt`. Se indicará al usuario que seleccione un punto en el mapa (marcador).
+   - Comentario: Un `TextInputLayout` con `TextInputEditText` (multilínea) para que el usuario escriba detalles adicionales.
+   - Botón: Un `MaterialButton` grande y de color verde con el texto "Reportar Extravío".
+
+=========================================
+3. LÓGICA DE VALIDACIÓN Y COMPORTAMIENTO
+=========================================
+La validación se realizará en la Activity antes de enviar la información a la Capa de Negocio:
+
+Paso 1: Validación del Selector de Mascotas.
+- Regla: No puede estar vacío.
+- Lógica: Al pulsar "Reportar Extravío", se verificará que el usuario haya seleccionado una mascota válida. Si no es así, se asignará un mensaje de error visual al `TextInputLayout` ("Debes seleccionar una mascota").
+
+Paso 2: Validación del Mapa (Geolocalización).
+- Regla: Debe haber una posición.
+- Lógica: Validar que el usuario haya colocado el marcador en el mapa. Si no, lanzar un `Toast` indicando la acción faltante.
+
+Paso 3: Manejo del Comentario.
+- Regla: Opcional.
+- Lógica: Se extraerá el texto. Si está vacío, se enviará un valor nulo o string vacío a la base de datos sin generar errores.
+
+Paso 4: Confirmación antes del Registro.
+- Regla: Confirmar que los datos ingresados son correctos.
+- Lógica: Una vez superadas las validaciones (Paso 1 y 2), se desplegará un `AlertDialog`.
+  - Título: "Confirmar Reporte"
+  - Mensaje: "¿Los datos ingresados son correctos? Se registrará el extravío de tu mascota."
+  - Botón Positivo: "Sí, registrar" -> Llama al Repositorio para guardar en Room y finaliza la Activity.
+  - Botón Negativo: "Cancelar" -> Cierra el diálogo sin hacer nada.
+
+=========================================
+4. INTEGRACIÓN FINAL
+=========================================
+Modificar el archivo `activity_main.xml` y/o `MainActivity.kt` (la pantalla principal) para capturar el clic en el botón correspondiente a "Reportes de Extravío" e iniciar un `Intent` hacia `ReporteExtravioActivity::class.java`.

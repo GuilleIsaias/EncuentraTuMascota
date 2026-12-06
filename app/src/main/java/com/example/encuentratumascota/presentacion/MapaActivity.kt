@@ -71,9 +71,9 @@ class MapaActivity : AppCompatActivity() {
         mapView.overlays.add(copyright)
 
         // Centro de Chile
-        val centroChile = GeoPoint(-35.6751, -71.5430)
+        val centroChile = GeoPoint(-33.4489, -70.6693)
 
-        mapView.controller.setZoom(4.5)
+        mapView.controller.setZoom(8)
         mapView.controller.setCenter(centroChile)
     }
 

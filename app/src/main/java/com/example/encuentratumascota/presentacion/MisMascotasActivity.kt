@@ -8,11 +8,13 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.RecyclerView
 import com.example.encuentratumascota.R
 import com.example.encuentratumascota.negocio.MascotaModelo
 import com.example.encuentratumascota.negocio.MascotaRepositorio
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+import kotlinx.coroutines.launch
 
 /** Pantalla 1: lista de las mascotas del usuario. */
 class MisMascotasActivity : AppCompatActivity() {
@@ -20,6 +22,7 @@ class MisMascotasActivity : AppCompatActivity() {
     private lateinit var adaptador: MascotaAdapter
     private lateinit var rvMascotas: RecyclerView
     private lateinit var layoutEstadoVacio: View
+    private lateinit var repositorio: MascotaRepositorio
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,10 +34,12 @@ class MisMascotasActivity : AppCompatActivity() {
             insets
         }
 
+        repositorio = MascotaRepositorio(this)
+
         rvMascotas = findViewById(R.id.rvMascotas)
         layoutEstadoVacio = findViewById(R.id.layoutEstadoVacio)
 
-        adaptador = MascotaAdapter(MascotaRepositorio.obtenerTodas()) { mascota ->
+        adaptador = MascotaAdapter(emptyList()) { mascota ->
             abrirPerfil(mascota)
         }
         rvMascotas.adapter = adaptador
@@ -45,21 +50,15 @@ class MisMascotasActivity : AppCompatActivity() {
             .setOnClickListener {
                 startActivity(Intent(this, FormularioMascotaActivity::class.java))
             }
-    }
 
-    // Se vuelve a leer la lista al regresar de registrar o editar.
-    override fun onResume() {
-        super.onResume()
-        refrescarLista()
-    }
-
-    private fun refrescarLista() {
-        val mascotas = MascotaRepositorio.obtenerTodas()
-        adaptador.actualizarLista(mascotas)
-
-        val sinMascotas = mascotas.isEmpty()
-        layoutEstadoVacio.visibility = if (sinMascotas) View.VISIBLE else View.GONE
-        rvMascotas.visibility = if (sinMascotas) View.GONE else View.VISIBLE
+        lifecycleScope.launch {
+            repositorio.obtenerTodas().collect { mascotas ->
+                adaptador.actualizarLista(mascotas)
+                val sinMascotas = mascotas.isEmpty()
+                layoutEstadoVacio.visibility = if (sinMascotas) View.VISIBLE else View.GONE
+                rvMascotas.visibility = if (sinMascotas) View.GONE else View.VISIBLE
+            }
+        }
     }
 
     private fun abrirPerfil(mascota: MascotaModelo) {

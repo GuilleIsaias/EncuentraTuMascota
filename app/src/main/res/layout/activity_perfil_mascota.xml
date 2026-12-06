@@ -160,7 +160,6 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Sin botón de eliminar: pendiente de autorización del equipo -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnEditarMascota"
                 android:layout_width="match_parent"
@@ -171,6 +170,17 @@
                 android:textColor="#FFFFFF"
                 android:textSize="16sp"
                 app:backgroundTint="#4B9378"
+                app:cornerRadius="16dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnEliminarMascota"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginBottom="16dp"
+                android:text="Eliminar mascota"
+                android:textColor="#D32F2F"
+                app:strokeColor="#D32F2F"
                 app:cornerRadius="16dp" />
         </LinearLayout>
     </ScrollView>

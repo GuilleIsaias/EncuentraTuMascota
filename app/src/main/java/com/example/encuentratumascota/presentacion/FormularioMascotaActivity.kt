@@ -9,12 +9,14 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.widget.doAfterTextChanged
+import androidx.lifecycle.lifecycleScope
 import com.example.encuentratumascota.R
 import com.example.encuentratumascota.negocio.MascotaRepositorio
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
+import kotlinx.coroutines.launch
 
 /**
  * Pantallas 2 y 4: registrar o editar una mascota.
@@ -32,6 +34,8 @@ class FormularioMascotaActivity : AppCompatActivity() {
     private lateinit var etRaza: TextInputEditText
     private lateinit var etDescripcion: TextInputEditText
 
+    private lateinit var repositorio: MascotaRepositorio
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -44,6 +48,8 @@ class FormularioMascotaActivity : AppCompatActivity() {
             v.setPadding(barras.left, barras.top, barras.right, barras.bottom)
             insets
         }
+
+        repositorio = MascotaRepositorio(this)
 
         tilNombre = findViewById(R.id.tilNombre)
         tilEspecie = findViewById(R.id.tilEspecie)
@@ -66,17 +72,19 @@ class FormularioMascotaActivity : AppCompatActivity() {
         mascotaId = intent.getIntExtra(MascotaExtras.ID, -1)
         modoEdicion = mascotaId != -1
         if (modoEdicion) {
-            val mascota = MascotaRepositorio.obtenerPorId(mascotaId)
-            if (mascota == null) {
-                finish()
-                return
+            lifecycleScope.launch {
+                val mascota = repositorio.obtenerPorId(mascotaId)
+                if (mascota == null) {
+                    finish()
+                    return@launch
+                }
+                findViewById<TextView>(R.id.tvTituloFormulario)
+                    .setText(R.string.form_titulo_edicion)
+                etNombre.setText(mascota.nombre)
+                etEspecie.setText(mascota.especie)
+                etRaza.setText(mascota.raza)
+                etDescripcion.setText(mascota.descripcion)
             }
-            findViewById<TextView>(R.id.tvTituloFormulario)
-                .setText(R.string.form_titulo_edicion)
-            etNombre.setText(mascota.nombre)
-            etEspecie.setText(mascota.especie)
-            etRaza.setText(mascota.raza)
-            etDescripcion.setText(mascota.descripcion)
         }
 
         findViewById<MaterialButton>(R.id.btnGuardarMascota).setOnClickListener {
@@ -102,23 +110,25 @@ class FormularioMascotaActivity : AppCompatActivity() {
         }
         if (!valido) return
 
-        if (modoEdicion) {
-            val actual = MascotaRepositorio.obtenerPorId(mascotaId)
-            if (actual != null) {
-                MascotaRepositorio.actualizar(
-                    actual.copy(
-                        nombre = nombre,
-                        especie = especie,
-                        raza = raza,
-                        descripcion = descripcion
+        lifecycleScope.launch {
+            if (modoEdicion) {
+                val actual = repositorio.obtenerPorId(mascotaId)
+                if (actual != null) {
+                    repositorio.actualizar(
+                        actual.copy(
+                            nombre = nombre,
+                            especie = especie,
+                            raza = raza,
+                            descripcion = descripcion
+                        )
                     )
-                )
+                }
+            } else {
+                repositorio.agregar(nombre, especie, raza, descripcion)
             }
-        } else {
-            MascotaRepositorio.agregar(nombre, especie, raza, descripcion)
-        }
 
-        Toast.makeText(this, R.string.form_guardada, Toast.LENGTH_SHORT).show()
-        finish()
+            Toast.makeText(this@FormularioMascotaActivity, R.string.form_guardada, Toast.LENGTH_SHORT).show()
+            finish()
+        }
     }
 }

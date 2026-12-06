@@ -1,60 +1,81 @@
 package com.example.encuentratumascota.negocio
 
+import android.content.Context
+import com.example.encuentratumascota.database.AppDatabase
+import com.example.encuentratumascota.database.entity.Mascota
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+
 /**
- * Repositorio de mascotas del PROTOTIPO.
- *
- * Los datos viven en memoria: se pierden al cerrar la app. Las pantallas solo
- * usan estas funciones, así que más adelante se puede reemplazar el contenido
- * por llamadas a Room (MascotaDao) sin tocar la interfaz.
+ * Repositorio de mascotas.
+ * Los datos se guardan en la base de datos "mascotas_app.db" (Room).
  */
-object MascotaRepositorio {
+class MascotaRepositorio(context: Context) {
 
-    // Mascotas de ejemplo para poder probar el flujo.
-    private val mascotas = mutableListOf(
-        MascotaModelo(
-            id = 1,
-            nombre = "Max",
-            especie = "Perro",
-            raza = "Labrador",
-            descripcion = "Pelaje color miel, collar azul y una mancha blanca en el pecho."
-        ),
-        MascotaModelo(
-            id = 2,
-            nombre = "Luna",
-            especie = "Gato",
-            raza = "Siamés",
-            descripcion = "Ojos azules, muy tranquila y con la cola oscura."
-        ),
-        MascotaModelo(
-            id = 3,
-            nombre = "Toby",
-            especie = "Perro",
-            raza = "",
-            descripcion = ""
-        )
-    )
+    private val mascotaDao = AppDatabase.obtenerInstancia(context).mascotaDao()
+    // Asumimos el usuario con ID 1 como el logueado en esta etapa
+    private val usuarioLogueadoId = 1
 
-    private var siguienteId = 4
+    fun obtenerTodas(): Flow<List<MascotaModelo>> {
+        return mascotaDao.obtenerPorUsuario(usuarioLogueadoId).map { entidades ->
+            entidades.map { it.toModelo() }
+        }
+    }
 
-    fun obtenerTodas(): List<MascotaModelo> = mascotas.toList()
+    suspend fun obtenerPorId(id: Int): MascotaModelo? {
+        return mascotaDao.obtenerPorId(id)?.toModelo()
+    }
 
-    fun obtenerPorId(id: Int): MascotaModelo? = mascotas.firstOrNull { it.id == id }
-
-    fun agregar(
+    suspend fun agregar(
         nombre: String,
         especie: String,
         raza: String,
         descripcion: String
-    ): MascotaModelo {
-        val nueva = MascotaModelo(siguienteId++, nombre, especie, raza, descripcion)
-        mascotas.add(nueva)
-        return nueva
+    ) {
+        val nuevaMascota = Mascota(
+            idUsuario = usuarioLogueadoId,
+            nombre = nombre,
+            especie = especie,
+            raza = raza,
+            descripcion = descripcion
+        )
+        mascotaDao.insertar(nuevaMascota)
     }
 
-    fun actualizar(mascota: MascotaModelo) {
-        val posicion = mascotas.indexOfFirst { it.id == mascota.id }
-        if (posicion >= 0) {
-            mascotas[posicion] = mascota
-        }
+    suspend fun actualizar(mascota: MascotaModelo) {
+        val mascotaEntidad = Mascota(
+            idMascota = mascota.id,
+            idUsuario = usuarioLogueadoId,
+            nombre = mascota.nombre,
+            especie = mascota.especie,
+            raza = mascota.raza,
+            descripcion = mascota.descripcion,
+            rutaFotografia = mascota.rutaFoto
+        )
+        mascotaDao.actualizar(mascotaEntidad)
+    }
+
+    suspend fun eliminar(mascota: MascotaModelo) {
+        val mascotaEntidad = Mascota(
+            idMascota = mascota.id,
+            idUsuario = usuarioLogueadoId,
+            nombre = mascota.nombre,
+            especie = mascota.especie,
+            raza = mascota.raza,
+            descripcion = mascota.descripcion,
+            rutaFotografia = mascota.rutaFoto
+        )
+        mascotaDao.eliminar(mascotaEntidad)
+    }
+
+    private fun Mascota.toModelo(): MascotaModelo {
+        return MascotaModelo(
+            id = idMascota,
+            nombre = nombre,
+            especie = especie,
+            raza = raza,
+            descripcion = descripcion,
+            rutaFoto = rutaFotografia
+        )
     }
 }

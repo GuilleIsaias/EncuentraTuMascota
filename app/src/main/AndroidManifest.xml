@@ -44,6 +44,10 @@
             android:name=".presentacion.FormularioMascotaActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".presentacion.ReporteExtravioActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>

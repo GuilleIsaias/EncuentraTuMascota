@@ -11,6 +11,7 @@ import androidx.lifecycle.lifecycleScope
 import com.example.encuentratumascota.negocio.UsuarioNegocio
 import com.example.encuentratumascota.presentacion.MapaActivity
 import com.example.encuentratumascota.presentacion.MisMascotasActivity
+import com.example.encuentratumascota.presentacion.ReporteExtravioActivity
 import com.example.encuentratumascota.presentacion.UsuarioActivity
 import com.google.android.material.card.MaterialCardView
 import kotlinx.coroutines.launch
@@ -39,6 +40,9 @@ class MainActivity : AppCompatActivity() {
         }
         findViewById<MaterialCardView>(R.id.cardMisMascotas).setOnClickListener {
             startActivity(Intent(this, MisMascotasActivity::class.java))
+        }
+        findViewById<MaterialCardView>(R.id.cardReporteExtravio).setOnClickListener {
+            startActivity(Intent(this, ReporteExtravioActivity::class.java))
         }
         findViewById<MaterialCardView>(R.id.btnPerfil).setOnClickListener {
             startActivity(Intent(this, UsuarioActivity::class.java))
